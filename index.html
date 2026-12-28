@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مصروفي | Masroofi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>💰 مصروفي</h1>
+    <p>نظّم مصاريفك واعرف وين تروح فلوسك</p>
+    <label>الشهر: <input type="month" id="monthInput"></label>
+  </header>
+
+  <main>
+    <div id="budgetAlert"></div>
+
+    <!-- لوحة التحكم -->
+    <section class="cards">
+      <div class="card"><span>ميزانية الشهر</span><strong id="statBudget">0 ر.س</strong></div>
+      <div class="card"><span>إجمالي المصروفات</span><strong id="statSpent">0 ر.س</strong></div>
+      <div class="card"><span>المتبقي</span><strong id="statLeft">0 ر.س</strong></div>
+      <div class="card"><span>أكثر تصنيف صرفًا</span><strong id="statTop">—</strong></div>
+    </section>
+
+    <!-- الميزانية -->
+    <section class="panel">
+      <h2>الميزانية الشهرية</h2>
+      <div class="progress"><div id="budgetBar"></div></div>
+      <p id="budgetPercent">0%</p>
+      <form id="budgetForm">
+        <input type="number" id="budgetInput" placeholder="ميزانية الشهر: مثال 3000" min="0" required>
+        <button type="submit">حفظ الميزانية</button>
+      </form>
+    </section>
+
+    <!-- إضافة مصروف: مبلغ وتصنيف وتاريخ فقط -->
+    <section class="panel">
+      <h2 id="formTitle">إضافة مصروف جديد</h2>
+      <form id="expenseForm">
+        <input type="hidden" id="expenseId">
+        <input type="number" id="amountInput" placeholder="المبلغ" min="0.01" step="0.01" required>
+        <select id="categoryInput">
+          <option>طعام ومطاعم</option>
+          <option>تسوق</option>
+          <option>مواصلات</option>
+          <option>فواتير</option>
+          <option>ترفيه</option>
+          <option>أخرى</option>
+        </select>
+        <input type="date" id="dateInput" required>
+        <button type="submit" id="saveBtn">إضافة المصروف</button>
+        <button type="button" id="cancelEdit" hidden>إلغاء التعديل</button>
+      </form>
+    </section>
+
+    <!-- توزيع المصروفات -->
+    <section class="panel">
+      <h2>توزيع المصروفات حسب التصنيف</h2>
+      <div id="categoryChart"></div>
+    </section>
+
+    <!-- قائمة المصروفات مع التصفية -->
+    <section class="panel">
+      <h2>مصروفات الشهر</h2>
+      <div class="toolbar">
+        <select id="filterCategory">
+          <option value="all">كل التصنيفات</option>
+          <option>طعام ومطاعم</option>
+          <option>تسوق</option>
+          <option>مواصلات</option>
+          <option>فواتير</option>
+          <option>ترفيه</option>
+          <option>أخرى</option>
+        </select>
+      </div>
+      <div id="expenseList"></div>
+    </section>
+
+    <!-- التقارير -->
+    <section class="panel">
+      <h2>مقارنة المصروفات بين الأشهر</h2>
+      <div id="monthChart"></div>
+      <button type="button" id="exportBtn">تصدير مصروفات الشهر CSV</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
